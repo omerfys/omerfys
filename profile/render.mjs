@@ -9,7 +9,12 @@ fs.mkdirSync('profile/cards',{recursive:true})
 const c=read('config.json')
 const {days,languages,counts}=read('data/github.json')
 const font=fs.readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2')
-const photo=await sharp('profile/avatar.jpg').resize(40,40,{fit:'contain',background:'#140a0b'}).greyscale().raw().toBuffer()
+const grid=64, pitchPx=320/grid
+const avatar=sharp('profile/avatar.jpg')
+const {width,height}=await avatar.metadata()
+const side=Math.round(Math.min(width,height)*.82)
+const photo=await avatar.extract({left:Math.round((width-side)/2),top:Math.round((height-side)*.22),width:side,height:side})
+  .resize(grid,grid).greyscale().raw().toBuffer()
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const sum=a=>a.reduce((a,b)=>a+b,0)
 const sorted=Object.entries(languages).sort((a,b)=>b[1]-a[1])
@@ -59,13 +64,13 @@ for(const mode of ['dark','light']){
  const row=()=>{if(dark)md+='\n'}
  const palette=['#36151a','#6a171c','#aa1a23','#e5262c','#ff6354','#ffab90','#ffebd8']
  let hero=rect(30,30,360,360,'#1e0d10',12)
- hero+=repeat(40,y=>{
+ hero+=repeat(grid,y=>{
    let bands=palette.map(()=>'')
-   for(let x=0;x<40;x++){
-     const shade=Math.min(6,Math.floor(photo[y*40+x]/34))
-     bands[shade]+=tile(50+x*8,50+y*8,7)
+   for(let x=0;x<grid;x++){
+     const shade=Math.min(6,Math.floor(photo[y*grid+x]/34))
+     bands[shade]+=tile(50+x*pitchPx,50+y*pitchPx,pitchPx*.9)
    }
-   return anim(bands.map((d,i)=>d?path(d,palette[i]):'').join(''),y*.022)
+   return anim(bands.map((d,i)=>d?path(d,palette[i]):'').join(''),y*.88/grid)
  })
  const letters=Array.from(c.name.toUpperCase()).map(l=>glyphs[l].split(' ').reverse())
  hero+=t(446,67,'@'+c.user,27,hot)+t(1227,67,'01 / PROFILE',22,sub,'end')
