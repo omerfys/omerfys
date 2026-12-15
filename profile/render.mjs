@@ -5,6 +5,7 @@ import * as icons from 'simple-icons'
 import { XMLValidator } from 'fast-xml-parser'
 import { createHash } from 'node:crypto'
 const read = f => JSON.parse(fs.readFileSync('profile/'+f))
+fs.mkdirSync('profile/cards',{recursive:true})
 const c=read('config.json')
 const {days,languages,counts}=read('data/github.json')
 const font=fs.readFileSync('node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-600-normal.woff2')
@@ -146,4 +147,3 @@ for(const mode of ['dark','light']){
 }
 fs.writeFileSync('README.md',md)
 fs.writeFileSync('preview.html','<!doctype html><meta charset="utf-8"><style>body{max-width:896px;margin:20px auto;font-size:0;background:white}img{margin:0 0 1%}img[width="49%"],img[width="24%"]{margin-right:1%}@media(prefers-color-scheme:dark){body{background:#0d1117}}</style>'+md)
-
