@@ -90,11 +90,16 @@ for(const mode of ['dark','light']){
  })
  await card('log',1280,312,log,c.log.map(r=>r.join(' ')).join(' | '));row()
  let stack=heading('03','Tech stack')
+ const columns=Math.ceil(c.stack.length/2)
+ const pitch=Math.floor(1224/columns)
+ const tileWidth=pitch-10
  c.stack.forEach((s,i)=>{
-   const x=34+i%8*153,y=82+Math.floor(i/8)*124
-   const icon=icons['si'+s.replaceAll('.','dot').replaceAll(' ','').toLowerCase().replace(/^./,l=>l.toUpperCase())]
+   const rowIndex=Math.floor(i/columns)
+   const count=Math.min(columns,c.stack.length-rowIndex*columns)
+   const x=640+(i%columns-(count-1)/2)*pitch,y=82+rowIndex*124
+   const icon=s==='Tauri v2'?icons.siTauri:icons['si'+s.replaceAll('.','dot').replaceAll(' ','').toLowerCase().replace(/^./,l=>l.toUpperCase())]
    if(!icon)throw Error(s)
-   stack+=anim(rect(x,y,140,112,base,12)+'<g transform="translate('+(x+46)+' '+(y+15)+') scale(2)">'+path(icon.path,i%3?fg:hot)+'</g>'+t(x+70,y+94,s,18,fg,'middle'),i*.077)
+   stack+=anim(rect(x-tileWidth/2,y,tileWidth,112,base,12)+'<g transform="translate('+(x-24)+' '+(y+15)+') scale(2)">'+path(icon.path,i%3?fg:hot)+'</g>'+t(x,y+94,s,Math.min(18,Math.floor((tileWidth-10)/(.6*s.length))),fg,'middle'),i*.077)
  })
  await card('stack',1280,346,stack,c.stack.join(', '));row()
 

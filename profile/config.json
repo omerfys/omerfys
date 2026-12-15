@@ -3,7 +3,7 @@
   "name": "Ömer",
   "role": "Creative Developer & Software Engineer",
   "focus": "Generative art / Physics / Real-time tools",
-  "stack": ["TypeScript","JavaScript","Python","Rust","Swift","React","Node.js","Electron","Three.js","Tailwind CSS","HTML5","Go","Socket.io","OBS Studio","Git","GitHub"],
+  "stack": ["TypeScript","JavaScript","Python","Rust","Swift","React","Node.js","Electron","Tauri v2","Three.js","Tailwind CSS","HTML5","Go","Socket.io","OBS Studio","Git","GitHub"],
   "log": [
     ["2026-10-22","Gradientfy · Explore live GPU gradients"],
     ["2026-10-20","Treefy · Turn QR codes into 3D scenes"],

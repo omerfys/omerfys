@@ -2,7 +2,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/log-dark.svg"><img width="100%" src="profile/cards/log-light.svg" alt="2026-10-22 Gradientfy · Explore live GPU gradients | 2026-10-20 Treefy · Turn QR codes into 3D scenes | 2026-10-15 Omi · Bring a coding companion to the desktop | 2026-10-07 Typerfy · Grow letters from vines and flowers"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="TypeScript, JavaScript, Python, Rust, Swift, React, Node.js, Electron, Three.js, Tailwind CSS, HTML5, Go, Socket.io, OBS Studio, Git, GitHub"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg"><img width="100%" src="profile/cards/stack-light.svg" alt="TypeScript, JavaScript, Python, Rust, Swift, React, Node.js, Electron, Tauri v2, Three.js, Tailwind CSS, HTML5, Go, Socket.io, OBS Studio, Git, GitHub"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img width="49%" src="profile/cards/stats-light.svg" alt="Commits 271, PRs 0, Issues 0, Stars 22, Repos 12"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img width="49%" src="profile/cards/languages-light.svg" alt="Python 40%, TypeScript 17%, Swift 15%, Rust 11%, Kotlin 8%, Other 9%"></picture>
