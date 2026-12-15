@@ -1,0 +1,20 @@
+{
+  "user": "omerfys",
+  "name": "Ömer",
+  "role": "Creative Developer & Software Engineer",
+  "focus": "Generative art / Physics / Real-time tools",
+  "stack": ["TypeScript","JavaScript","Python","Rust","Swift","React","Node.js","Electron","Three.js","Tailwind CSS","HTML5","Go","Socket.io","OBS Studio","Git","GitHub"],
+  "log": [
+    ["2026-10-22","Gradientfy · Explore live GPU gradients"],
+    ["2026-10-20","Treefy · Turn QR codes into 3D scenes"],
+    ["2026-10-15","Omi · Bring a coding companion to the desktop"],
+    ["2026-10-07","Typerfy · Grow letters from vines and flowers"]
+  ],
+  "projects": [
+    ["Omi","A desktop companion for voice input","and multi-agent coding sessions.","Swift","AI tools"],
+    ["Cleanfy","A tiny vacuum sorts desktop files","using a 2D physics simulation.","TypeScript","Electron"],
+    ["Boomfy","A browser arcade that turns web","pages into physics playgrounds.","HTML","Canvas 2D"],
+    ["Typerfy","Type a word and watch vines grow","along the shape of each letter.","HTML","Generative art"]
+  ],
+  "links": [["Portfolio","https://omerfy.com"],["GitHub","https://github.com/omerfys"],["Repos","https://github.com/omerfys?tab=repositories"],["Stars","https://github.com/omerfys?tab=stars"]]
+}
